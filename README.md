@@ -96,6 +96,8 @@ uvicorn main:app --reload
 
 The bundled pickles loaded without errors with scikit-learn 1.7 when this was published.
 
-## What is not in this repository
+## Training
 
-The training code, the dataset and the evaluation are not included. No accuracy figure or other metric is reported here, because none belongs to this repository.
+`Hypertension-Training.ipynb` loads `small data set for hypertension.csv`, inspects the data, label-encodes object columns, and plots numeric columns. It caps outliers in `BMI`, `Sleep_Duration`, and `Salt_Intake` using IQR bounds, scales features with `StandardScaler`, and trains a `RandomForestClassifier` with a train/test split. The notebook reports a confusion matrix, train and test accuracy, a classification report with recall and F1, 5-fold cross-validation scores, and feature importance. It also applies a 0.4 probability threshold, demonstrates a single-patient prediction, and saves the model and scaler as pickle files.
+
+The dataset CSV is not included in this repository; the notebook expects `/content/small data set for hypertension.csv`.
